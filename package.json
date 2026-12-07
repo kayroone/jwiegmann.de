@@ -14,9 +14,9 @@
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
     "gray-matter": "^4.0.3",
-    "lucide-react": "^1.84.0",
-    "mermaid": "^12.4.0",
-    "next": "^16.4.6",
+    "lucide-react": "^1.87.0",
+    "mermaid": "^12.4.1",
+    "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-highlight": "^7.0.2",
@@ -27,7 +27,7 @@
     "remark-breaks": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
-    "tailwind-merge": "^3.7.2"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@types/node": "^26",
