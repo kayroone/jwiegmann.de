@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import StaticCrystals from "./static-crystals";
 import StaticGrass from "./static-grass";
 import StaticStars from "./static-stars";
 import {
@@ -21,6 +22,8 @@ export default function ThemeBackground() {
       return <StaticStars />;
     case "grass":
       return <StaticGrass />;
+    case "crystals":
+      return <StaticCrystals />;
     case null:
       return null;
   }

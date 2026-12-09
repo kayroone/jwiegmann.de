@@ -4,7 +4,7 @@ import { getThemeForDate, getBackgroundForTheme } from "@/app/components/theme";
 
 describe("getThemeForDate", () => {
   it.each([
-    [2026, 1, 28, "stars"],
+    [2026, 1, 28, "winter"],
     [2026, 2, 1, "spring"],
     [2026, 4, 31, "spring"],
     [2026, 5, 1, "stars"],
@@ -14,6 +14,10 @@ describe("getThemeForDate", () => {
     [2026, 9, 1, "halloween"],
     [2026, 9, 31, "halloween"],
     [2026, 10, 1, "stars"],
+    [2026, 10, 30, "stars"],
+    [2026, 11, 1, "winter"],
+    [2026, 11, 31, "winter"],
+    [2027, 0, 1, "winter"],
   ])("%i-%i-%i is %s", (year, monthIndex, day, expected) => {
     expect(getThemeForDate(new Date(year, monthIndex, day, 12))).toBe(expected);
   });
@@ -24,11 +28,11 @@ describe("getThemeForDate", () => {
     );
 
     expect(themesPerMonth).toEqual([
-      "stars", "stars",
+      "winter", "winter",
       "spring", "spring", "spring",
       "stars", "stars", "stars", "stars",
       "halloween",
-      "stars", "stars",
+      "stars", "winter",
     ]);
     expect(getThemeForDate(new Date(2031, 9, 15, 12))).toBe("halloween");
   });
@@ -37,6 +41,9 @@ describe("getThemeForDate", () => {
     const localOnly = { getMonth: () => 9, getDate: () => 1 } as Date;
 
     expect(getThemeForDate(localOnly)).toBe("halloween");
+    expect(
+      getThemeForDate({ getMonth: () => 11, getDate: () => 15 } as Date),
+    ).toBe("winter");
   });
 });
 
@@ -46,6 +53,7 @@ describe("getBackgroundForTheme", () => {
     ["spring", "grass"],
     ["halloween", null],
     ["vines", null],
+    ["winter", "crystals"],
   ] as const)("%s shows %s", (theme, expected) => {
     expect(getBackgroundForTheme(theme)).toBe(expected);
   });

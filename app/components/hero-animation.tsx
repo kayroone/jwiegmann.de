@@ -5,9 +5,12 @@ import { motion } from "framer-motion";
 import { Mail, User, Rss } from "lucide-react";
 import Link from "next/link";
 import { getThemeForDate } from "./theme";
+import { PIXEL_SIZE } from "@/components/pixel-art/pixel-size";
+import { PixelFall, STILL_TIME } from "@/components/pixel-art/pixel-fall";
+import { CRYSTAL_FALL } from "@/components/pixel-art/crystals";
 
 // Shared pixel art configuration
-export const PIXEL_SIZE = 4;
+export { PIXEL_SIZE };
 
 /**
  * PixelSun - pixel art sun with radial color gradient and animated rays
@@ -649,6 +652,11 @@ export default function Stars() {
       bat = new PixelBat(moon);
     }
 
+    let crystals: PixelFall | null = null;
+    if (theme === "winter") {
+      crystals = new PixelFall(canvas.width, canvas.height, CRYSTAL_FALL);
+    }
+
     /**
      * Particle class - represents stars floating in the background
      */
@@ -1021,6 +1029,10 @@ export default function Stars() {
         }
       }
 
+      if (theme === "winter" && crystals) {
+        crystals.draw(ctx, prefersReducedMotion ? STILL_TIME : time);
+      }
+
       animationId = requestAnimationFrame(animate);
     }
 
@@ -1046,6 +1058,10 @@ export default function Stars() {
 
       if (theme === "halloween" && moon) {
         moon.reposition(c.width, c.height);
+      }
+
+      if (theme === "winter" && crystals) {
+        crystals.resize(c.width, c.height);
       }
     };
 
