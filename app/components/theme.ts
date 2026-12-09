@@ -1,9 +1,10 @@
-export type Theme = "stars" | "spring" | "vines" | "halloween";
+export type Theme = "stars" | "spring" | "vines" | "halloween" | "winter";
 
-export type BackgroundKind = "stars" | "grass";
+export type BackgroundKind = "stars" | "grass" | "crystals";
 
 const OCTOBER = 9;
 const SPRING_MONTHS = [2, 3, 4];
+const WINTER_MONTHS = [11, 0, 1];
 
 export function getThemeForDate(date: Date): Theme {
   const month = date.getMonth();
@@ -14,6 +15,9 @@ export function getThemeForDate(date: Date): Theme {
   if (SPRING_MONTHS.includes(month)) {
     return "spring";
   }
+  if (WINTER_MONTHS.includes(month)) {
+    return "winter";
+  }
   return "stars";
 }
 
@@ -23,6 +27,8 @@ export function getBackgroundForTheme(theme: Theme): BackgroundKind | null {
       return "stars";
     case "spring":
       return "grass";
+    case "winter":
+      return "crystals";
     case "vines":
     case "halloween":
       return null;
