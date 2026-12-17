@@ -8,6 +8,7 @@ import { getThemeForDate } from "./theme";
 import { PIXEL_SIZE } from "@/components/pixel-art/pixel-size";
 import { PixelFall, STILL_TIME } from "@/components/pixel-art/pixel-fall";
 import { CRYSTAL_FALL } from "@/components/pixel-art/crystals";
+import ChristmasHeading from "@/components/christmas-heading";
 
 // Shared pixel art configuration
 export { PIXEL_SIZE };
@@ -1089,7 +1090,7 @@ export default function Stars() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          JAN WIEGMANN
+          <ChristmasHeading>JAN WIEGMANN</ChristmasHeading>
         </motion.h1>
         <motion.p
           className={`max-w-[600px] text-lg sm:text-xl ${subtextColor}`}
