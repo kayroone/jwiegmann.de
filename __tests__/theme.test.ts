@@ -16,7 +16,9 @@ describe("getThemeForDate", () => {
     [2026, 10, 1, "stars"],
     [2026, 10, 30, "stars"],
     [2026, 11, 1, "winter"],
-    [2026, 11, 31, "winter"],
+    [2026, 11, 22, "winter"],
+    [2026, 11, 23, "christmas"],
+    [2026, 11, 31, "christmas"],
     [2027, 0, 1, "winter"],
   ])("%i-%i-%i is %s", (year, monthIndex, day, expected) => {
     expect(getThemeForDate(new Date(year, monthIndex, day, 12))).toBe(expected);
@@ -44,6 +46,9 @@ describe("getThemeForDate", () => {
     expect(
       getThemeForDate({ getMonth: () => 11, getDate: () => 15 } as Date),
     ).toBe("winter");
+    expect(
+      getThemeForDate({ getMonth: () => 11, getDate: () => 23 } as Date),
+    ).toBe("christmas");
   });
 });
 
@@ -54,6 +59,7 @@ describe("getBackgroundForTheme", () => {
     ["halloween", null],
     ["vines", null],
     ["winter", "crystals"],
+    ["christmas", "crystals"],
   ] as const)("%s shows %s", (theme, expected) => {
     expect(getBackgroundForTheme(theme)).toBe(expected);
   });
